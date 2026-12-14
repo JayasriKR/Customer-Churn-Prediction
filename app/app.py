@@ -24,6 +24,10 @@ st.success('Streamlit app is working successfully!')
 # LOAD MODEL FILES
 # =========================================================
 
+# =========================================================
+# LOAD MODEL FILES - DEBUG VERSION
+# =========================================================
+
 BASE_DIR = Path(__file__).resolve().parent
 MODEL_DIR = BASE_DIR / "models"
 
@@ -31,37 +35,48 @@ MODEL_PATH = MODEL_DIR / "Random_Forest_Model.pkl"
 FEATURE_PATH = MODEL_DIR / "feature_names.pkl"
 DEFAULT_INPUT_PATH = MODEL_DIR / "default_input.pkl"
 
+st.write("### Model Loading Diagnostics")
+
+st.write("App location:", str(BASE_DIR))
+st.write("Model folder:", str(MODEL_DIR))
+
+st.write("Model file exists:", MODEL_PATH.exists())
+st.write("Feature file exists:", FEATURE_PATH.exists())
+st.write("Default input exists:", DEFAULT_INPUT_PATH.exists())
 
 @st.cache_resource
 def load_model():
     return joblib.load(MODEL_PATH)
 
-
 @st.cache_data
 def load_features():
     return joblib.load(FEATURE_PATH)
-
 
 @st.cache_data
 def load_default_input():
     return joblib.load(DEFAULT_INPUT_PATH)
 
-
 try:
     model = load_model()
+    st.success("Random Forest model loaded!")
+
     feature_names = load_features()
+    st.success("Feature names loaded!")
+
     default_input = load_default_input()
+    st.success("Default input loaded!")
 
 except Exception as e:
-    st.error("⚠️ Could not load the model files.")
-    st.write("Make sure these files exist inside the `models` folder:")
-    st.code(
-        "Random_Forest_Model.pkl\n"
-        "feature_names.pkl\n"
-        "default_input.pkl"
-    )
+    st.error("MODEL LOADING FAILED")
+    st.exception(e)
     st.stop()
 
+
+
+
+
+
+ 
 
 # =========================================================
 # HEADER
